@@ -129,16 +129,109 @@ td.mono { font-family:'IBM Plex Mono', monospace; font-size:12px; }
 .explain.warn { background:#faf1de; } .explain.dup { background:#efeee8; }
 .explain .m { display:block; margin-top:4px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--wapyt-muted); }
 .kv.bad { background:#fae8e3; padding:4px; } .kv.bad .m { color:#b3261e; }
+/* ---------- small screens (only pages that opt in with responsive=True) ---------- */
+.mbar, .scrim, .cards, .asof2 { display:none; }
+body .drawer-close { display:none !important; }
+#wapyt-cell-el-cards { display:none !important; }
+@media (max-width: 1024px) {
+  body.rs #wapyt-cell-el-nav { flex:0 0 64px !important; }
+  body.rs .wapyt-sidebar-title, body.rs .wapyt-sidebar-toggle, body.rs .wapyt-sidebar-label { display:none; }
+  body.rs .wapyt-sidebar-item { justify-content:center; padding-left:0; padding-right:0; }
+  body.rs .wapyt-sidebar { width:64px !important; min-width:0 !important; }
+  body.rs .wapyt-sidebar-header { min-height:20px; }
+  body.rs .wapyt-sidebar-list { width:auto !important; }
+  body.rs #wapyt-cell-el-content .wapyt-cell:not(#wapyt-cell-el-table) { flex:0 0 auto !important; }
+  body.rs .page-header { padding:16px 24px; gap:12px; }
+  body.rs .page-header .actions .asof { display:none; }
+  body.rs .asof2 { display:block; margin-top:4px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--wapyt-muted); }
+  body.rs .page-header input { width:170px; }
+  body.rs .metrics { margin:0 24px; }
+  body.rs .metric .value { font-size:22px; }
+  body.rs .pad { padding:0 24px; }
+  body.rs .bottom { grid-template-columns:1fr 1fr; gap:24px; }
+  body.rs .arow { grid-template-columns:1fr auto; grid-template-areas:"e t" "d r"; row-gap:2px; padding:10px 0; }
+  body.rs .arow .e { grid-area:e; } body.rs .arow .t { grid-area:t; text-align:right; }
+  body.rs .arow .d { grid-area:d; color:var(--wapyt-muted); font-size:12px; } body.rs .arow .num { grid-area:r; }
+  body.page-overview #wapyt-cell-el-table [data-column-id="id"],
+  body.page-overview #wapyt-cell-el-table [data-column-id="source"],
+  body.page-overview #wapyt-cell-el-table [data-column-id="flagged"] { display:none; }
+  .wapyt-modal { max-width:calc(100vw - 24px); }
+}
+@media (max-width: 640px) {
+  body.rs { margin:0; }
+  body.rs #maindiv { height:auto !important; }
+  body.rs .wapyt-layout-root { flex-direction:column !important; height:auto !important; }
+  body.rs #wapyt-cell-el-content, body.rs #wapyt-cell-el-content .wapyt-cell { flex:0 0 auto !important; height:auto !important; }
+  body.rs .wapyt-cell-inner, body.rs .wapyt-cell-body, body.rs .wapyt-nested { height:auto !important; overflow:visible !important; }
+  /* sidebar becomes a slide-in drawer */
+  body.rs #wapyt-cell-el-nav { position:fixed !important; top:0; left:0; bottom:0; width:280px; flex:none !important;
+    z-index:60; background:var(--wapyt-bg); border-right:1px solid var(--wapyt-border);
+    transform:translateX(-102%); transition:transform .2s ease; }
+  body.rs #wapyt-cell-el-nav .wapyt-cell-inner, body.rs #wapyt-cell-el-nav .wapyt-cell-body { height:100% !important; }
+  body.rs.menu-open #wapyt-cell-el-nav { transform:none; }
+  body.rs .wapyt-sidebar-title, body.rs .wapyt-sidebar-label { display:inline; }
+  body.rs .wapyt-sidebar-item { justify-content:flex-start; padding:12px; font-size:15px; }
+  body.rs .wapyt-sidebar-header { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; }
+  body.rs .wapyt-sidebar { width:100% !important; }
+  body.rs .page-header .actions { display:block; padding:0; }
+  body.rs .drawer-close { display:block !important; border:0; background:none; font-size:22px; cursor:pointer; color:var(--wapyt-text); }
+  body.rs .scrim { display:block; position:fixed; inset:0; z-index:55; background:rgba(26,26,26,.45);
+    opacity:0; pointer-events:none; transition:opacity .2s ease; }
+  body.rs.menu-open .scrim { opacity:1; pointer-events:auto; }
+  /* top bar */
+  body.rs .mbar { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--wapyt-bg);
+    border-bottom:1px solid var(--wapyt-border); }
+  body.rs .mbar b { flex:1; font-size:16px; font-weight:600; }
+  body.rs .mbar .menu { border:0; background:none; font-size:22px; padding:0; cursor:pointer; color:var(--wapyt-text); }
+  body.rs .mbar .imp { height:32px; padding:0 12px; border:0; border-radius:2px; background:#1a1a1a; color:#fff;
+    font:inherit; font-size:12px; font-weight:500; }
+  body.rs .page-header { display:block; padding:16px 16px 0; border-bottom:0; }
+  body.rs .page-header h1 { font-size:24px; }
+  body.rs .page-header .actions { margin-top:14px; }
+  body.rs .page-header .actions button { display:none; }
+  body.rs .page-header input { width:100%; height:38px; box-sizing:border-box; }
+  body.rs .metrics { grid-template-columns:1fr 1fr; margin:16px 16px 0; background:#fff; border:1px solid var(--wapyt-border); }
+  body.rs .metric, body.rs .metric:first-child { padding:12px; border-left:0; }
+  body.rs .metric:nth-child(2n) { border-left:1px solid var(--wapyt-border); }
+  body.rs .metric:nth-child(n+3) { border-top:1px solid var(--wapyt-border); }
+  body.rs .metric .value { font-size:20px; }
+  body.rs .pad { padding:0 16px; }
+  body.rs .tabs { flex-wrap:wrap; gap:8px 14px; padding:20px 0 4px; }
+  body.rs .tabs h2 { width:100%; }
+  body.rs #wapyt-cell-el-table { display:none !important; }
+  body.rs #wapyt-cell-el-cards { display:block !important; }
+  body.rs .cards { display:block; background:#fff; border:1px solid var(--wapyt-border); margin-top:10px; }
+  body.rs .cards input { box-sizing:border-box; width:calc(100% - 28px); height:38px; margin:14px; padding:0 10px;
+    border:1px solid var(--wapyt-border); border-radius:2px; font:inherit; font-size:13px; }
+  .card { padding:12px 14px; border-top:1px solid var(--wapyt-divider); display:grid; gap:5px; }
+  .card .l1 { display:flex; gap:8px; } .card .l1 b { flex:1; font-weight:500; font-size:14px; }
+  .card .m { font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--wapyt-muted); }
+  .card .l1 .n { font-family:'IBM Plex Mono', monospace; font-size:13px; }
+  .card .st { font-size:12px; } .card .st .m { margin-left:6px; }
+  .card .l4 { display:flex; align-items:center; gap:14px; } .card .l4 .m { flex:1; }
+  .card a { color:var(--wapyt-text); font-size:13px; }
+  .cards .empty { padding:24px 14px; color:var(--wapyt-muted); font-size:13px; border-top:1px solid var(--wapyt-divider); }
+  body.rs .bottom { grid-template-columns:1fr; gap:24px; }
+  body.rs .wapyt-toasts { left:12px; right:12px; top:12px; }
+}
 """
+
 
 
 def header(title, show_import=False):
     button = '<button id="import-btn">+ Import dataset</button>' if show_import else ""
+    small_button = '<button class="imp" id="m-import-btn">+ Import</button>' if show_import else ""
     return f"""
+<div class="mbar">
+  <button class="menu mdi mdi-menu" id="menu-btn" aria-label="Open menu"></button>
+  <b>Dashboard</b>
+  {small_button}
+</div>
 <div class="page-header">
   <div>
     <div class="crumb">Northgate Health Partners / Data Operations</div>
     <h1>{title}</h1>
+    <div class="asof2">Data as of 2026-12-09 14:28</div>
   </div>
   <div class="actions">
     <span class="asof">Data as of 2026-12-09 14:28</span>
@@ -157,8 +250,16 @@ def go_to(page_id, query=""):
         message.toast("That page is coming soon.")
 
 
-def setup(window, active, title, show_import=False):
+def setup(window, active, title, show_import=False, responsive=False):
     """Add the theme, the sidebar and the header to a page."""
+    if not js.document.querySelector("meta[name=viewport]"):
+        meta = js.document.createElement("meta")
+        meta.name = "viewport"
+        meta.content = "width=device-width, initial-scale=1"
+        js.document.head.appendChild(meta)
+    js.document.body.classList.add(f"page-{active}")
+    if responsive:
+        js.document.body.classList.add("rs")
     style = js.document.createElement("style")
     style.textContent = THEME
     js.document.head.appendChild(style)
@@ -166,6 +267,35 @@ def setup(window, active, title, show_import=False):
     window.sidebar = window.add_sidebar("nav", SidebarConfig(title="Dashboard", items=NAV, active=active))
     window.sidebar.on_select(lambda p: go_to(p["id"]) if p["id"] != active else None)
     window.attach_html("header", header(title, show_import))
+    if responsive:
+        add_menu(window)
+
+
+def add_menu(window):
+    """Phone screens: the menu button opens the sidebar as a drawer."""
+    scrim = js.document.createElement("div")
+    scrim.className = "scrim"
+    js.document.body.appendChild(scrim)
+    close = js.document.createElement("button")
+    close.className = "drawer-close mdi mdi-close"
+    close.setAttribute("aria-label", "Close menu")
+    head = js.document.querySelector(".wapyt-sidebar-header")
+    if head:
+        head.appendChild(close)
+
+    def open_menu(_e=None):
+        js.document.body.classList.add("menu-open")
+
+    def close_menu(_e=None):
+        js.document.body.classList.remove("menu-open")
+
+    if not hasattr(window, "_proxies"):
+        window._proxies = []
+    for element, handler in [(js.document.getElementById("menu-btn"), open_menu),
+                             (scrim, close_menu), (close, close_menu)]:
+        proxy = create_proxy(handler)
+        window._proxies.append(proxy)
+        element.addEventListener("click", proxy)
 
 
 def on_click(window, element_id, handler):

@@ -34,12 +34,37 @@ def quality_html(q):
 def activity_html(items):
     rows = "".join(
         f"<div class='arow'><span class='t'>{a['time']}</span><span class='e'>{a['event']}</span>"
-        f"<span>{a['dataset']}</span><span class='num'>{a['result']}</span></div>"
+        f"<span class='d'>{a['dataset']}</span><span class='num'>{a['result']}</span></div>"
         for a in items)
     return (f"<div><div class='panel-head'><h2>Recent activity</h2>"
             f"<span><a href='#' style='color:inherit'>View all activity</a></span></div>{rows}</div>")
 
 
+
+
+STATUS_DOT = {"Validated": "ok", "Needs review": "warn", "Error": "err"}
+
+
+def cards_html(rows):
+    """Phone screens show each dataset as a card instead of a table row."""
+    cards = []
+    for r in rows:
+        action = "View error" if r["status"] == "Error" else "Validate"
+        flagged = str(r.get("flagged") or "")
+        if flagged.endswith("%"):
+            flagged += " flagged"
+        cards.append(
+            "<div class='card'>"
+            f"<div class='l1'><b>{r['name']}</b><span class='n'>{r['records']}</span></div>"
+            f"<div class='m'>{r['id']} · {r['source']}</div>"
+            f"<div class='st'><span class='dot {STATUS_DOT.get(r['status'], '')}'></span> {r['status']}"
+            f"<span class='m'>{flagged}</span></div>"
+            f"<div class='l4'><span class='m'>Updated {str(r.get('updated', ''))[5:]}</span>"
+            f"<a href='/datasets/'>Open</a><a href='/datasets/'>{action}</a></div>"
+            "</div>")
+    if not cards:
+        cards.append("<div class='empty'>No datasets match.</div>")
+    return "".join(cards)
 
 
 class overview(MainWindow):
@@ -50,13 +75,14 @@ class overview(MainWindow):
             CellConfig(id="metrics", height=104),
             CellConfig(id="tabs", height=56, css="pad"),
             CellConfig(id="table", grow=1, css="pad"),
+            CellConfig(id="cards", css="pad"),
             CellConfig(id="bottom", height=330, css="pad"),
         ]),
     ])
 
     def load_ui(self):
         self._proxies = []
-        shell.setup(self, "overview", "Overview", show_import=True)
+        shell.setup(self, "overview", "Overview", show_import=True, responsive=True)
 
         self.backend = DashboardData()
         self.all_rows = []
@@ -88,6 +114,16 @@ class overview(MainWindow):
                              TableAction("validate", "Validate", "mdi-check-decagram-outline")],
         ))
         self.table.on_action(lambda p: shell.go_to("datasets"))
+        self.attach_html("cards", "<div class='cards'><input id='card-filter' placeholder='Filter datasets'>"
+                                  "<div id='card-list'></div></div>")
+        self.card_rows = []
+
+        def filter_cards(_e=None):
+            self.render_cards()
+
+        proxy = create_proxy(filter_cards)
+        self._proxies.append(proxy)
+        js.document.getElementById("card-filter").addEventListener("input", proxy)
 
         for tab, status in [("all", None), ("validated", "Validated"),
                             ("review", "Needs review"), ("error", "Error")]:
@@ -115,6 +151,7 @@ class overview(MainWindow):
         self.import_form.on_cancel(lambda _v: self.modal.hide())
 
         shell.on_click(self, "import-btn", self.open_import)
+        shell.on_click(self, "m-import-btn", self.open_import)
 
     def open_import(self):
         self.import_form.clear()
@@ -138,6 +175,13 @@ class overview(MainWindow):
             js.document.getElementById(f"tab-{name}").classList.toggle("on", name == tab)
         rows = self.all_rows if status is None else [r for r in self.all_rows if r["status"] == status]
         self.table.set_rows(rows)
+        self.card_rows = rows
+        self.render_cards()
+
+    def render_cards(self):
+        text = js.document.getElementById("card-filter").value.strip().lower()
+        rows = [r for r in self.card_rows if not text or text in f"{r['name']} {r['id']} {r['source']}".lower()]
+        js.document.getElementById("card-list").innerHTML = cards_html(rows)
 
     def update_tab_counts(self):
         counts = {"all": len(self.all_rows)}
@@ -150,6 +194,8 @@ class overview(MainWindow):
     async def load_data(self):
         self.all_rows = await self.backend.datasets_async()
         self.table.set_rows(self.all_rows)
+        self.card_rows = self.all_rows
+        self.render_cards()
         self.update_tab_counts()
 
         m = await self.backend.metrics_async()
