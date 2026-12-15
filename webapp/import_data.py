@@ -29,7 +29,7 @@ class import_data(MainWindow):
 
     def load_ui(self):
         self._proxies = []
-        shell.setup(self, "import", "Import data")
+        shell.setup(self, "import", "Import data", responsive=True)
         style = js.document.createElement("style")
         style.textContent = """
 .pad-left{padding:24px 0 24px 32px}.pad-detail{padding:24px 32px 24px 24px}

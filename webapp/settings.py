@@ -70,7 +70,7 @@ class settings(MainWindow):
 
     def load_ui(self):
         self._proxies = []
-        shell.setup(self, "settings", "Settings")
+        shell.setup(self, "settings", "Settings", responsive=True)
         style = js.document.createElement("style")
         style.textContent = CSS
         js.document.head.appendChild(style)

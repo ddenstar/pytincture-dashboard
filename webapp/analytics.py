@@ -60,7 +60,7 @@ class analytics(MainWindow):
 
     def load_ui(self):
         self._proxies = []
-        shell.setup(self, "analytics", "Analytics")
+        shell.setup(self, "analytics", "Analytics", responsive=True)
         style = js.document.createElement("style")
         style.textContent = CSS
         js.document.head.appendChild(style)

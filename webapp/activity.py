@@ -55,7 +55,7 @@ class activity(MainWindow):
 
     def load_ui(self):
         self._proxies = []
-        shell.setup(self, "activity", "Activity")
+        shell.setup(self, "activity", "Activity", responsive=True)
         style = js.document.createElement("style")
         style.textContent = CSS
         js.document.head.appendChild(style)

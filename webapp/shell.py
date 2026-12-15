@@ -198,7 +198,7 @@ body .drawer-close { display:none !important; }
   body.rs .pad { padding:0 16px; }
   body.rs .tabs { flex-wrap:wrap; gap:8px 14px; padding:20px 0 4px; }
   body.rs .tabs h2 { width:100%; }
-  body.rs #wapyt-cell-el-table { display:none !important; }
+  body.page-overview #wapyt-cell-el-table { display:none !important; }
   body.rs #wapyt-cell-el-cards { display:block !important; }
   body.rs .cards { display:block; background:#fff; border:1px solid var(--wapyt-border); margin-top:10px; }
   body.rs .cards input { box-sizing:border-box; width:calc(100% - 28px); height:38px; margin:14px; padding:0 10px;
@@ -214,7 +214,119 @@ body .drawer-close { display:none !important; }
   body.rs .bottom { grid-template-columns:1fr; gap:24px; }
   body.rs .wapyt-toasts { left:12px; right:12px; top:12px; }
 }
+/* ---------- all pages: stack the side panel under the main area ---------- */
+@media (max-width: 1024px) {
+  body.rs:not(.page-overview) #maindiv { height:auto !important; }
+  body.rs:not(.page-overview) .wapyt-layout-root { height:auto !important; min-height:100vh; }
+  body.rs:not(.page-overview) #wapyt-cell-el-content .wapyt-cell { flex:0 0 auto !important; height:auto !important; }
+  body.rs:not(.page-overview) #wapyt-cell-el-content { height:auto !important; min-width:0 !important; }
+  body.rs:not(.page-overview) #wapyt-cell-el-content .wapyt-cell-inner,
+  body.rs:not(.page-overview) #wapyt-cell-el-content .wapyt-cell-body,
+  body.rs:not(.page-overview) #wapyt-cell-el-content .wapyt-nested { height:auto !important; overflow:visible !important; }
+  body.rs #wapyt-cell-el-work > .wapyt-cell-inner > .wapyt-cell-body > .wapyt-nested,
+  body.rs #wapyt-cell-el-work .wapyt-nested { flex-direction:column !important; }
+  body.rs #wapyt-cell-el-work .wapyt-cell { width:auto !important; }
+  body.rs .pad-left { padding:16px 24px 0 !important; }
+  body.rs .pad-detail { padding:16px 24px 24px !important; }
+  body.rs:not(.page-overview) #wapyt-cell-el-content #wapyt-cell-el-table { height:60vh !important; }
+  body.rs:not(.page-overview) #wapyt-cell-el-content #wapyt-cell-el-table .wapyt-cell-inner,
+  body.rs:not(.page-overview) #wapyt-cell-el-content #wapyt-cell-el-table .wapyt-cell-body { height:100% !important; overflow:hidden !important; }
+  body.rs #wapyt-cell-el-table .wapyt-datatable-scroll { overflow:auto !important; }
+  body.rs .panel { height:auto; }
+}
+@media (max-width: 640px) {
+  body.rs .pad-left { padding:12px 16px 0 !important; }
+  body.rs .pad-detail { padding:12px 16px 24px !important; }
+  body.rs:not(.page-overview) #wapyt-cell-el-content #wapyt-cell-el-table { height:62vh !important; }
+  body.rs .wapyt-datatable-table { min-width:560px; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  body.rs:not(.page-overview) #wapyt-cell-el-content { flex:1 1 0 !important; }
+}
+/* ---------- page-specific phone rules ---------- */
+@media (max-width: 1024px) {
+  body.rs .wiz, body.rs .ex, body.rs .st, body.rs .log { height:auto; }
+  body.rs .wiz .body, body.rs .ex .body, body.rs .st .body, body.rs .log .list { overflow:visible; }
+  body.rs .an { padding:16px 24px 24px; }
+  body.rs .an .row { grid-template-columns:1fr; }
+  body.rs .an .bar-tools { flex-wrap:wrap; gap:10px; } body.rs .an .seg button { white-space:nowrap; }
+  body.rs .log .tools { flex-wrap:wrap; } body.rs .log .tools .tabs { flex-wrap:wrap; }
+  body.rs .an .kpis { grid-template-columns:1fr 1fr; }
+  body.rs .an .kpis div.k:nth-child(3) { padding-left:0; border-left:0; }
+  body.rs .an .kpis div.k:nth-child(n+3) { border-top:1px solid var(--wapyt-border); }
+}
+@media (max-width: 640px) {
+  /* Datasets */
+  body.page-datasets #wapyt-cell-el-table [data-column-id="source"],
+  body.page-datasets #wapyt-cell-el-table [data-column-id="updated"] { display:none; }
+  body.page-datasets .wapyt-datatable-table, body.page-overview .wapyt-datatable-table { min-width:0; }
+  body.page-datasets.rs #wapyt-cell-el-content #wapyt-cell-el-table { height:auto !important; }
+  body.page-datasets.rs #wapyt-cell-el-content #wapyt-cell-el-table .wapyt-cell-inner,
+  body.page-datasets.rs #wapyt-cell-el-content #wapyt-cell-el-table .wapyt-cell-body { height:auto !important; }
+  body.page-datasets [data-column-id="records"] { width:76px !important; }
+  body.page-datasets [data-column-id="status"] { width:112px !important; }
+  body.rs .tabs .bulk { flex-wrap:wrap; gap:8px 14px; }
+  body.rs .actions .row2 { grid-template-columns:1fr 1fr; }
+  /* Records */
+  body.page-records .picker { flex-wrap:wrap; }
+  body.page-records .picker select { width:100%; height:38px; }
+  body.page-records .tabs { padding-top:10px !important; }
+  /* Import */
+  body.page-import .steps { gap:6px; padding:14px; }
+  body.page-import .steps .s { font-size:0; gap:0; }
+  body.page-import .steps .s.on { font-size:12px; gap:8px; }
+  body.page-import .steps .line { flex:0 0 10px; }
+  body.page-import .drop { margin:16px 14px; padding:32px 14px; }
+  body.page-import .map select { width:120px; }
+  body.page-import .map { display:block; overflow-x:auto; width:auto; }
+  body.rs .foot { flex-wrap:wrap; }
+  body.rs .wiz .foot .btn, body.rs .ex .foot .btn { flex:1; }
+  body.rs .wiz .foot .grow, body.rs .ex .foot .grow { display:none; }
+  /* Analytics */
+  body.rs .an { padding:12px 16px 24px; gap:14px; }
+  body.rs .an .bar-tools { flex-wrap:wrap; gap:10px; }
+  body.rs .an .seg { width:100%; } body.rs .an .seg button { flex:1; padding:8px 0; }
+  body.rs .an .bar-tools > span[style] { display:none; }
+  body.rs .an select, body.rs .an .bar-tools .btn { width:100%; height:36px !important; }
+  body.rs .an .kpis { background:#fff; border:1px solid var(--wapyt-border); }
+  body.rs .an .kpis div.k { padding:12px !important; }
+  body.rs .an .kpis div.k:nth-child(2n) { border-left:1px solid var(--wapyt-border); }
+  body.rs .an .kpis .v { font-size:20px; }
+  body.rs .an .card { padding:14px; }
+  body.rs .an .plot { gap:1px; height:130px; }
+  body.rs .an .rate { grid-template-columns:1fr auto auto; row-gap:4px; padding:6px 0; }
+  body.rs .an .rate .track { grid-column:1 / -1; grid-row:2; }
+  /* Export */
+  body.rs .ex .sets { grid-template-columns:1fr; }
+  body.rs .ex .top, body.rs .ex .sec, body.rs .ex .foot { padding-left:14px; padding-right:14px; }
+  body.rs .ex .foot .mono { width:100%; }
+  body.page-export .panel table, body.page-export .ex table { display:block; overflow-x:auto; max-width:100%; }
+  /* Activity */
+  body.rs .log .tools { flex-wrap:wrap; gap:10px; padding:12px 14px; }
+  body.rs .log .tools .tabs { flex-wrap:wrap; gap:8px 14px; width:100%; }
+  body.rs .log .tools .tabs h2 { display:none; }
+  body.rs .log .tools .grow { display:none; }
+  body.rs .log .tools select, body.rs .log .tools input { flex:1; min-width:0; height:36px; }
+  body.rs .log .ev { grid-template-columns:40px 8px 1fr; gap:10px; padding:12px 14px; }
+  body.rs .log .ev .ds { grid-column:3; margin-top:-6px; color:var(--wapyt-muted); }
+  body.rs .log .ev .who { display:none; }
+  /* Settings */
+  body.rs .st table, body.rs .st tbody, body.rs .st tr, body.rs .st td { display:block; width:auto; }
+  body.rs .st tr:first-child { display:none; }
+  body.rs .st tr { position:relative; padding:12px 14px; border-bottom:1px solid var(--wapyt-divider); }
+  body.rs .st td, body.rs .st td:first-child, body.rs .st td:last-child { padding:3px 0; border:0; }
+  body.rs .st td:first-child { padding-right:44px; }
+  body.rs .st td:last-child { position:absolute; top:14px; right:14px; }
+  body.rs .st td.m::before { content:"Applies to: "; }
+  body.rs .st .intro, body.rs .st .foot { padding-left:14px; padding-right:14px; }
+  body.rs .st .foot .status { width:100%; white-space:normal; }
+  body.rs .st .foot .grow { display:none; }
+  body.rs .st .foot .btn { flex:1; }
+  body.rs .panel .field input { box-sizing:border-box; width:100%; }
+}
 """
+
+
 
 
 
@@ -291,6 +403,21 @@ def add_menu(window):
 
     if not hasattr(window, "_proxies"):
         window._proxies = []
+
+    def detail_changed(_records, _observer):
+        if js.window.innerWidth > 1024:
+            return
+        cell = js.document.getElementById("wapyt-cell-el-detail")
+        if cell and not cell.querySelector(".empty"):
+            cell.scrollIntoView(js.Object.fromEntries([["behavior", "smooth"], ["block", "start"]]))
+
+    detail = js.document.getElementById("wapyt-cell-el-detail")
+    if detail:
+        watcher = create_proxy(detail_changed)
+        window._proxies.append(watcher)
+        observer = js.MutationObserver.new(watcher)
+        observer.observe(detail, js.Object.fromEntries([["childList", True], ["subtree", True]]))
+        window._detail_observer = observer
     for element, handler in [(js.document.getElementById("menu-btn"), open_menu),
                              (scrim, close_menu), (close, close_menu)]:
         proxy = create_proxy(handler)

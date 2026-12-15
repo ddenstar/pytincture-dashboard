@@ -31,7 +31,7 @@ class records(MainWindow):
 
     def load_ui(self):
         self._proxies = []
-        shell.setup(self, "records", "Records")
+        shell.setup(self, "records", "Records", responsive=True)
         style = js.document.createElement("style")
         style.textContent = ".pad-left{padding:0 0 24px 32px}.pad-detail{padding:0 32px 24px 24px}"
         js.document.head.appendChild(style)

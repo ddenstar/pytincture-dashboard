@@ -66,7 +66,7 @@ class export_data(MainWindow):
 
     def load_ui(self):
         self._proxies = []
-        shell.setup(self, "export", "Export data")
+        shell.setup(self, "export", "Export data", responsive=True)
         style = js.document.createElement("style")
         style.textContent = CSS
         js.document.head.appendChild(style)

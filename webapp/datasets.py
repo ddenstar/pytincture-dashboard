@@ -32,7 +32,7 @@ class datasets(MainWindow):
 
     def load_ui(self):
         self._proxies = []
-        shell.setup(self, "datasets", "Datasets")
+        shell.setup(self, "datasets", "Datasets", responsive=True)
         js.document.head.appendChild(self._style(
             ".pad-left{padding:0 0 24px 32px}.pad-detail{padding:0 32px 24px 24px}"))
         self.backend = DashboardData()
