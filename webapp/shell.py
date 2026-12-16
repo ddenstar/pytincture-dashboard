@@ -214,6 +214,10 @@ body .drawer-close { display:none !important; }
   body.rs .bottom { grid-template-columns:1fr; gap:24px; }
   body.rs .wapyt-toasts { left:12px; right:12px; top:12px; }
 }
+/* ---------- short windows: keep the Overview table visible and let the page scroll ---------- */
+@media (min-width: 641px) {
+  body.page-overview #wapyt-cell-el-table { min-height:300px !important; }
+}
 /* ---------- all pages: stack the side panel under the main area ---------- */
 @media (max-width: 1024px) {
   body.rs:not(.page-overview) #maindiv { height:auto !important; }
