@@ -67,9 +67,24 @@ def load_saved():
     return saved
 
 
+# The pages put saved text straight into HTML, so swap the characters that could form a tag or end an attribute.
+UNSAFE = str.maketrans({"<": "‹", ">": "›", '"': "”", "'": "’"})
+
+
+def safe_text(value):
+    """Make every piece of text in a value safe to show to other visitors."""
+    if isinstance(value, str):
+        return value.translate(UNSAFE)
+    if isinstance(value, dict):
+        return {safe_text(k): safe_text(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [safe_text(v) for v in value]
+    return value
+
+
 def write_saved(saved):
     SAVE_FILE.parent.mkdir(exist_ok=True)
-    SAVE_FILE.write_text(json.dumps(saved, indent=2))
+    SAVE_FILE.write_text(json.dumps(safe_text(saved), indent=2))
 
 
 def all_datasets():
@@ -633,6 +648,8 @@ class DashboardData:
         name = name.strip()
         if not name:
             return {"ok": False, "message": "Give the dataset a name."}
+        if len(text) > MAX_UPLOAD:
+            return {"ok": False, "message": "That file is too big for this demo (limit about 5 MB)."}
         header, body = read_csv(text)
         rows, _fixed = build_rows(header, body, mapping)
         counts = check_rows(rows)
@@ -641,7 +658,7 @@ class DashboardData:
         everything = saved["datasets"] + DATASETS
         new_id = "DS-%04d" % (max(int(d["id"][3:]) for d in everything) + 1)
         UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-        (UPLOAD_DIR / f"{new_id}.json").write_text(json.dumps(rows))
+        (UPLOAD_DIR / f"{new_id}.json").write_text(json.dumps(safe_text(rows)))
         saved["datasets"].insert(0, {"id": new_id, "name": name, "source": file_name, "records": len(rows),
                                      "flagged": flagged, "status": "Needs review" if flagged else "Validated",
                                      "updated": datetime.now().strftime("%Y-%m-%d %H:%M")})

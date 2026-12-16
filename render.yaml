@@ -1,0 +1,14 @@
+# Render Blueprint: hosts the dashboard as a free web service.
+# The free plan has no permanent disk, so visitors' changes reset when the service restarts or sleeps.
+services:
+  - type: web
+    name: pytincture-dashboard
+    runtime: python
+    plan: free
+    buildCommand: uv sync --frozen --no-dev
+    startCommand: uv run --frozen --no-dev uvicorn service:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: UV_VERSION
+        value: 0.13.15
